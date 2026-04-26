@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Săn Sale Giờ Vàng</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        .flash-sale-header {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="flash-sale-header text-center">
+                    <h3 class="mb-0">⚡ FLASH SALE GIỜ VÀNG ⚡</h3>
+                    <small>Số lượng có hạn - Nhanh tay kẻo lỡ!</small>
+                </div>
+
+                <div class="card-body p-4">
+                    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong th:text="${success}"></strong>
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    </div>
+
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong th:text="${error}"></strong>
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    </div>
+
+                    <h5 class="card-title">Giỏ hàng của bạn</h5>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>iPhone 15 Pro Max</span>
+                        <strong>30.000.000 VNĐ</strong>
+                    </div>
+                    <hr>
+
+                    <form th:action="@{/apply-voucher}" method="post">
+                        <div class="form-group">
+                            <label for="voucherCode">Nhập mã giảm giá:</label>
+                            <div class="input-group">
+                                <input type="text" id="voucherCode" name="code"
+                                       class="form-control" placeholder="Ví dụ: IPHONE_1K" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-danger" type="submit">Áp dụng</button>
+                                </div>
+                            </div>
+                            <small class="form-text text-muted">Mỗi khách hàng chỉ được sử dụng 1 lần.</small>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="card-footer bg-white border-0 text-center pb-4">
+                    <a th:href="@{/products/update-price}" class="text-muted text-decoration-none">
+                        <small>← Quay lại quản lý sản phẩm</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>
